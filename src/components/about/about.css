@@ -39,8 +39,18 @@
   font-size: var(--tiny-font-size);
 }
 
+.about_data {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
 .about_description {
-  margin-bottom: var(--mb-2-5);
+  margin-bottom: 1.25rem;
+  line-height: 1.7;
+}
+
+.about_description-last {
+  margin-bottom: var(--mb-2);
 }
 
 .button {

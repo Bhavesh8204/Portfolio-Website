@@ -22,14 +22,29 @@ interface EducationItem {
 const experiences: ExperienceItem[] = [
   {
     role: "Front-End Developer",
+    company: "NITSAN Technologies",
+    location: "Bhavnagar, India",
+    date: "August 2026 – Present",
+    achievements: [
+      "Maintain and enhance TYPO3-powered websites, improving frontend functionality, usability, and performance.",
+      "Develop custom TYPO3 content elements, page templates, and reusable layouts.",
+      "Create frontend templates using Fluid, TypoScript, and TYPO3 Site Configuration.",
+      "Optimize website performance, page loading speed, and Core Web Vitals.",
+      "Implement accessibility improvements following WCAG guidelines.",
+      "Troubleshoot frontend issues and maintain consistent responsive layouts across devices and browsers.",
+    ],
+  },
+  {
+    role: "Front-End Developer",
     company: "Creative Hustlers",
     location: "Ahmedabad, India",
-    date: "Mar 2024 – Present",
+    date: "Mar 2024 – Jul 2026",
     achievements: [
-      "Engineered and delivered 5+ production web applications using React.js, Next.js, and TypeScript, meeting all project milestones on time.",
-      "Reduced page load times by ~35% through code splitting, lazy loading, and Next.js SSR/SSG optimizations.",
-      "Built a reusable component library of 30+ UI components, cutting feature development time by 25% across projects.",
-      "Converted 10+ Figma mockups into pixel-perfect, cross-browser-compatible interfaces with 100% design fidelity.",
+      "Engineered and delivered production web applications using React.js, Next.js, and TypeScript.",
+      "Optimized page load performance through code splitting, lazy loading, and Next.js SSR/SSG strategies.",
+      "Built a reusable UI component library with Tailwind CSS, Material UI, and Bootstrap to streamline feature development.",
+      "Converted Figma mockups into pixel-accurate, cross-browser-compatible responsive interfaces.",
+      "Integrated RESTful APIs with Axios and managed state using Redux Toolkit and Zustand.",
       "Improved application scalability by architecting modular, maintainable front-end codebases following best practices.",
     ],
   },
@@ -39,10 +54,10 @@ const experiences: ExperienceItem[] = [
     location: "Ahmedabad, India",
     date: "Jan 2023 – Mar 2024",
     achievements: [
-      "Built 3+ front-end web applications with React.js, gaining hands-on production experience during an intensive internship.",
-      "Integrated RESTful APIs enabling seamless frontend-backend data communication, reducing fetch errors by 20%.",
-      "Built fully responsive, mobile-first UI components compatible across all major browsers and screen sizes.",
-      "Deployed projects on Vercel and resolved 50+ bugs, improving overall performance and usability by 30%.",
+      "Built front-end web applications and reusable UI components with React.js during an intensive internship.",
+      "Integrated RESTful APIs enabling seamless frontend-backend data communication.",
+      "Built responsive, mobile-first UI components compatible across major browsers and screen sizes.",
+      "Deployed projects on Vercel using Git and GitHub and resolved front-end bugs to improve usability.",
     ],
   },
 ];
@@ -65,24 +80,12 @@ const Qualification: React.FC = () => {
   };
 
   return (
-    <section className="qualification section">
-      <h2 className="section_title">Qualification</h2>
-      <span className="section_subtitle">My personal journey</span>
+    <section className="qualification section" id="experience">
+      <h2 className="section_title">Experience</h2>
+      <span className="section_subtitle">My professional journey</span>
 
       <div className="qualification_container">
         <div className="qualification_tabs">
-          <div
-            className={
-              toggleState === 1
-                ? "qualification_button qualification_active button--flex"
-                : "qualification_button button--flex"
-            }
-            onClick={() => toggleTab(1)}
-          >
-            <i className="uil uil-graduation-cap qualification_icon"></i>
-            Education
-          </div>
-
           <div
             className={
               toggleState === 2
@@ -94,44 +97,21 @@ const Qualification: React.FC = () => {
             <i className="uil uil-briefcase-alt qualification_icon"></i>
             Experience
           </div>
-        </div>
 
-        <div className="qualification_sections">
-          {/* EDUCATION CONTENT */}
           <div
             className={
               toggleState === 1
-                ? "qualification_content qualification_content-active"
-                : "qualification_content"
+                ? "qualification_button qualification_active button--flex"
+                : "qualification_button button--flex"
             }
+            onClick={() => toggleTab(1)}
           >
-            <div className="qualification_timeline">
-              {education.map((item, index) => (
-                <div className="qualification_item" key={index}>
-                  <div className="qualification_marker">
-                    <span className="qualification_dot"></span>
-                    {index !== education.length - 1 && (
-                      <span className="qualification_line"></span>
-                    )}
-                  </div>
-                  <div className="qualification_card">
-                    <span className="qualification_date">{item.date}</span>
-                    <h3 className="qualification_card-title">{item.degree}</h3>
-                    <h4 className="qualification_card-company">
-                      {item.institution}{" "}
-                      <span className="qualification_location">
-                        • {item.location}
-                      </span>
-                    </h4>
-                    <p className="qualification_card-desc">
-                      {item.description}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
+            <i className="uil uil-graduation-cap qualification_icon"></i>
+            Education
           </div>
+        </div>
 
+        <div className="qualification_sections">
           {/* EXPERIENCE CONTENT */}
           <div
             className={
@@ -163,6 +143,43 @@ const Qualification: React.FC = () => {
                         <li key={aIdx}>{ach}</li>
                       ))}
                     </ul>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* EDUCATION CONTENT */}
+          <div
+            className={
+              toggleState === 1
+                ? "qualification_content qualification_content-active"
+                : "qualification_content"
+            }
+          >
+            <div className="qualification_timeline">
+              {education.map((item, index) => (
+                <div className="qualification_item" key={index}>
+                  <div className="qualification_marker">
+                    <span className="qualification_dot"></span>
+                    {index !== education.length - 1 && (
+                      <span className="qualification_line"></span>
+                    )}
+                  </div>
+                  <div className="qualification_card">
+                    <span className="qualification_date">{item.date}</span>
+                    <h3 className="qualification_card-title">{item.degree}</h3>
+                    <h4 className="qualification_card-company">
+                      {item.institution}{" "}
+                      <span className="qualification_location">
+                        • {item.location}
+                      </span>
+                    </h4>
+                    {item.description && (
+                      <p className="qualification_card-desc">
+                        {item.description}
+                      </p>
+                    )}
                   </div>
                 </div>
               ))}

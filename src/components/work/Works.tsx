@@ -1,76 +1,90 @@
 "use client";
 
-import React, { useState } from "react";
-import { Project, projectsData } from "./Data";
+import React, { useEffect, useState } from "react";
+import { Project, projectsData, projectsNav } from "./Data";
 import WorksItems from "./WorksItems";
 
 const Works: React.FC = () => {
-  // const [item, setItem] = useState<{ name: string }>({ name: "all" });
-  // const [projects, setProjects] = useState<Project[]>([]);
-  // const [active, setActive] = useState<number>(0);
+  const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [activeProject, setActiveProject] = useState<Project | null>(null);
 
-  // useEffect(() => {
-  //   if (item.name === "all") {
-  //     setProjects(projectsData);
-  //   } else {
-  //     const newProjects = projectsData.filter((project) => {
-  //       return project.category.toLowerCase() === item.name.toLowerCase();
-  //     });
-  //     setProjects(newProjects);
-  //   }
-  // }, [item]);
+  const filteredProjects =
+    selectedCategory === "all"
+      ? projectsData
+      : projectsData.filter(
+          (project) => project.category.toLowerCase() === selectedCategory,
+        );
 
-  // const handleClick = (e: React.MouseEvent, index: number) => {
-  //   const target = e.target as HTMLElement;
-  //   setItem({ name: target.textContent?.toLowerCase() || "all" });
-  //   setActive(index);
-  // };
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setActiveProject(null);
+      }
+    };
+
+    if (activeProject) {
+      window.addEventListener("keydown", handleKeyDown);
+    }
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [activeProject]);
 
   return (
     <div>
-      {/* <div className="work_filter">
-        {projectsNav.map((navItem, index) => {
-          return (
-            <span
-              onClick={(e) => {
-                handleClick(e, index);
-              }}
-              className={`${active === index ? "active-work" : ""} work_item`}
-              key={index}
-            >
-              {navItem.name}
-            </span>
-          );
-        })}
-      </div> */}
+      <div className="work_filter" role="tablist" aria-label="Filter projects">
+        {projectsNav.map((navItem) => (
+          <button
+            type="button"
+            key={navItem.name}
+            onClick={() => setSelectedCategory(navItem.name)}
+            className={`${
+              selectedCategory === navItem.name ? "active-work" : ""
+            } work_item`}
+          >
+            {navItem.label}
+          </button>
+        ))}
+      </div>
 
       <div className="work_container grid">
-        {projectsData.map((proj) => {
-          return (
-            <WorksItems
-              item={proj}
-              key={proj.id}
-              onClick={() => setActiveProject(proj)}
-            />
-          );
-        })}
+        {filteredProjects.map((proj) => (
+          <WorksItems
+            item={proj}
+            key={proj.id}
+            onClick={() => setActiveProject(proj)}
+          />
+        ))}
       </div>
 
       {activeProject && (
-        <div className="work_modal active-modal">
-          <div className="work_modal-content">
-            <i
+        <div
+          className="work_modal active-modal"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="project-modal-title"
+          onClick={() => setActiveProject(null)}
+        >
+          <div
+            className="work_modal-content"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
               onClick={() => setActiveProject(null)}
-              className="uil uil-times work_modal-close"
-            ></i>
+              className="work_modal-close"
+              aria-label="Close project details"
+            >
+              <i className="uil uil-times"></i>
+            </button>
 
-            <h3 className="work_modal-title">{activeProject.title}</h3>
+            <h3 className="work_modal-title" id="project-modal-title">
+              {activeProject.title}
+            </h3>
             <p className="work_modal-subtitle">{activeProject.subtitle}</p>
             <p className="work_modal-description">
               {activeProject.description}
             </p>
 
+            <h4 className="work_modal-section-heading">My Contribution</h4>
             <ul className="work_modal-list grid">
               {activeProject.achievements.map((ach, idx) => (
                 <li className="work_modal-item" key={idx}>
@@ -95,8 +109,8 @@ const Works: React.FC = () => {
                 rel="noreferrer"
                 className="button button-flex work_modal-button"
               >
-                Visit Site
-                <i className="uil uil-arrow-right button__icon"></i>
+                Visit Live Site
+                <i className="uil uil-external-link-alt button_icon"></i>
               </a>
             )}
           </div>

@@ -3,6 +3,7 @@ import Contact from "../src/components/contact/Contact";
 import Footer from "../src/components/footer/Footer";
 import Header from "../src/components/header/Header";
 import Home from "../src/components/home/Home";
+import PerformanceAccessibility from "../src/components/performance/PerformanceAccessibility";
 import Qualification from "../src/components/qualification/Qualification";
 import ScrollUp from "../src/components/scrollup/ScrollUp";
 import Skills from "../src/components/skills/Skills";
@@ -20,6 +21,7 @@ export default function App() {
         <Qualification />
         <Work />
         {/* <Testimonials /> */}
+        <PerformanceAccessibility />
         <Contact />
       </main>
       <Footer />

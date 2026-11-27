@@ -10,41 +10,44 @@ interface SkillCategory {
 
 const skillCategories: SkillCategory[] = [
   {
-    title: "Languages & Frameworks",
-    skills: [
-      "JavaScript",
-      "TypeScript",
-      "React.js",
-      "Next.js",
-      "HTML5",
-      "CSS3",
-    ],
+    title: "Languages",
+    skills: ["JavaScript", "TypeScript", "HTML5", "CSS3"],
   },
   {
-    title: "UI Libraries & Styling",
-    skills: ["Tailwind CSS", "Material UI (MUI)", "Bootstrap"],
+    title: "Frameworks",
+    skills: ["React.js", "Next.js", "React Hooks"],
+  },
+  {
+    title: "CMS",
+    skills: ["TYPO3 CMS", "Fluid Templates", "TypoScript"],
+  },
+  {
+    title: "UI & Styling",
+    skills: ["Tailwind CSS", "Material UI", "Bootstrap"],
   },
   {
     title: "State Management",
-    skills: ["Redux Toolkit", "Zustand", "React Context API"],
+    skills: ["Redux Toolkit", "Zustand", "Context API"],
   },
   {
-    title: "API & Integration",
-    skills: ["RESTful APIs", "Axios", "PayPal Gateway", "Stripe"],
+    title: "API Integration",
+    skills: ["REST APIs", "Axios", "PayPal", "Stripe"],
   },
   {
-    title: "Tools & Platforms",
+    title: "Performance",
+    skills: ["Core Web Vitals", "Lighthouse", "Lazy Loading", "SSR", "SSG"],
+  },
+  {
+    title: "Accessibility",
+    skills: ["WCAG 2.2", "Web Accessibility"],
+  },
+  {
+    title: "Tools",
     skills: ["Git", "GitHub", "Postman", "Vercel", "Figma"],
   },
   {
-    title: "AI & Developer Tools",
-    skills: [
-      "Cursor AI",
-      "GitHub Copilot",
-      "ChatGPT",
-      "Claude AI",
-      "Antigravity AI",
-    ],
+    title: "AI Tools",
+    skills: ["Cursor AI", "GitHub Copilot", "ChatGPT", "Claude AI"],
   },
 ];
 
@@ -65,7 +68,7 @@ const Skills: React.FC = () => {
                   <div className="skills_data" key={sIdx}>
                     <i className="bx bx-badge-check"></i>
                     <div>
-                      <h3 className="skills_name">{skill}</h3>
+                      <h4 className="skills_name">{skill}</h4>
                     </div>
                   </div>
                 ))}

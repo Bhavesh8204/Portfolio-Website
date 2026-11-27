@@ -1,7 +1,15 @@
 .skills_container {
+  max-width: 1080px;
+  margin-inline: auto;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.5rem;
   justify-content: center;
+}
+
+@media screen and (min-width: 993px) {
+  .skills_content:last-child:nth-child(3n + 1) {
+    grid-column: 2;
+  }
 }
 
 .skills_content {

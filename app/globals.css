@@ -180,11 +180,17 @@ img {
   }
 
   .section {
-    padding: 2rem 2rem 4rem;
+    padding: 2rem 1.5rem 4rem;
   }
 
   .section_subtitle {
     margin-bottom: var(--mb-3);
+  }
+}
+
+@media screen and (max-width: 576px) {
+  .section {
+    padding: 2.5rem 1rem 3rem;
   }
 }
 

@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Bhavesh Jalandhara | Portfolio",
-  description: "Creative Front-End Developer based in Ahmedabad",
+  title: "Bhavesh Jalandhara | Front-End Developer",
+  description:
+    "Front-End Developer with 3+ years of experience building modern, responsive, and high-performance web applications with React.js, Next.js, TypeScript, and TYPO3 CMS.",
 };
 
 export default function RootLayout({

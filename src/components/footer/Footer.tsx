@@ -15,8 +15,26 @@ const Footer: React.FC = () => {
           </li>
 
           <li>
+            <a href="#skills" className="footer_link">
+              Skills
+            </a>
+          </li>
+
+          <li>
+            <a href="#experience" className="footer_link">
+              Experience
+            </a>
+          </li>
+
+          <li>
             <a href="#portfolio" className="footer_link">
               Projects
+            </a>
+          </li>
+
+          <li>
+            <a href="#contact" className="footer_link">
+              Contact
             </a>
           </li>
         </ul>

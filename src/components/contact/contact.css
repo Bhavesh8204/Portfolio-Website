@@ -1,30 +1,56 @@
 .contact_container {
-  /* grid-template-columns: repeat(2, max-content); */
   justify-content: center;
-  column-gap: 6rem;
   padding-bottom: 3rem;
+}
+
+.contact_content {
+  width: 100%;
+  max-width: 980px;
+  margin-inline: auto;
 }
 
 .contact_title {
   text-align: center;
-  font-size: var(--h4-font-size);
-  font-weight: var(--font-normal);
+  font-size: var(--h3-font-size);
+  font-weight: var(--font-medium);
   margin-bottom: var(--mb-1-5);
 }
 
 .contact_info {
-  display: grid;
+  display: flex;
+  flex-wrap: wrap;
   gap: 1.5rem;
-  grid-template-columns: repeat(2, 300px);
   justify-content: center;
 }
 
 .contact_card {
+  flex: 1 1 260px;
+  max-width: 300px;
   background-color: var(--container-color);
   border: 1px solid rgba(0, 0, 0, 0.1);
-  padding: 1rem;
+  padding: 1.5rem 1.25rem;
   border-radius: 0.75rem;
   text-align: center;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.contact_card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+}
+
+.contact_actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.contact_card-note {
+  font-size: var(--smaller-font-size);
+  color: var(--text-color);
 }
 
 .contact_card-icon {
@@ -110,21 +136,13 @@
 
 /* BREAKPOINTS */
 
-@media screen and (max-width: 992px) {
-  .contact_container {
-    column-gap: 3rem;
-  }
-}
-
 @media screen and (max-width: 768px) {
   .contact_container {
-    grid-template-columns: 1fr;
     row-gap: 3rem;
   }
 
-  .contact_info {
-    grid-template-columns: 300px;
-    justify-content: center;
+  .contact_card {
+    flex: 1 1 240px;
   }
 
   .contact_form {
@@ -133,8 +151,9 @@
 }
 
 @media screen and (max-width: 576px) {
-  .contact_info {
-    grid-template-columns: 1fr;
+  .contact_card {
+    flex: 1 1 100%;
+    max-width: 100%;
   }
 
   .contact_form {

@@ -15,30 +15,37 @@ const About: React.FC = () => {
           {/* <Info /> */}
 
           <p className="about_description">
-            Hi, I'm Bhavesh Jalandhara, a passionate Front-End Developer with
-            over 2 years of experience building modern, responsive, and scalable
-            web applications. I specialize in creating high-performance user
-            interfaces using technologies like React.js, Next.js, TypeScript,
-            Tailwind CSS, and Material UI.
+            Hi, I&apos;m Bhavesh Jalandhara, a Front-End Developer with 3+ years
+            of experience building modern, responsive, and high-performance web
+            applications.
           </p>
           <p className="about_description">
-            I enjoy transforming ideas and designs into clean, efficient, and
-            user-friendly digital experiences. Throughout my journey, I have
-            worked on various real-world projects including event management
-            platforms, election systems, real estate portals, accounting
-            platforms, and AI-based applications, focusing on performance
-            optimization, responsive design, and seamless API integrations.
+            I specialize in React.js, Next.js, TypeScript, and TYPO3 CMS, with
+            experience in developing reusable UI components, custom TYPO3
+            content elements, Fluid templates, and integrating REST APIs.
           </p>
           <p className="about_description">
-            I am always eager to learn new technologies, improve my development
-            skills, and build innovative web solutions that deliver real value
-            to users and businesses.
+            Currently, I&apos;m working at NITSAN Technologies, focusing on
+            TYPO3 frontend development, website performance optimization, and
+            web accessibility.
+          </p>
+          <p className="about_description">
+            I enjoy transforming Figma designs into pixel-perfect interfaces and
+            building scalable, maintainable digital experiences.
+          </p>
+          <p className="about_description about_description-last">
+            I&apos;m passionate about learning new technologies, solving complex
+            problems, and continuously improving my development skills.
           </p>
 
-          <a href={CV} download="" className="button button-flex">
+          <a
+            href={CV}
+            download="Bhavesh-Jalandhara-CV.pdf"
+            className="button button-flex"
+          >
             Download CV
             <svg
-              className="button__icon"
+              className="button_icon"
               xmlns="http://www.w3.org/2000/svg"
               width="24"
               height="24"

@@ -23,7 +23,7 @@
 
 .nav_list {
   display: flex;
-  column-gap: 2rem;
+  column-gap: 1.5rem;
 }
 
 .nav_link {
@@ -52,6 +52,18 @@
 }
 
 /* BREAKPOINTS */
+
+@media screen and (max-width: 992px) {
+  .nav_list {
+    column-gap: 1rem;
+  }
+
+  .nav_logo,
+  .nav_link {
+    font-size: var(--smaller-font-size);
+    white-space: nowrap;
+  }
+}
 
 @media screen and (max-width: 768px) {
   .header {
@@ -82,7 +94,7 @@
   .nav_list {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 2rem;
+    gap: 1.5rem 1rem;
   }
 
   .nav_icon {

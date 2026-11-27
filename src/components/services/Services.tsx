@@ -52,7 +52,7 @@ const Services: React.FC = () => {
                 A web designer provides professional services to create visually
                 appealing and user-friendly websites. They specialize in
                 designing layouts, selecting color schemes, and incorporating
-                graphics that align with the client's brand. Web designers focus
+                graphics that align with the client&apos;s brand. Web designers focus
                 on optimizing the user experience and ensuring the website is
                 responsive across devices. They may also possess coding skills
                 to implement their designs using HTML, CSS, and JavaScript.

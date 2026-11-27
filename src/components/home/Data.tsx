@@ -13,22 +13,22 @@ const Data: React.FC = () => {
       </p>
 
       <div className="home_buttons">
-        <a href="#portfolio" className="button button-flex">
-          View My Work
-          <i className="uil uil-arrow-right button_icon home_btn-icon"></i>
+        <a href="#portfolio" className="button button-flex home_btn">
+          <span>View My Work</span>
+          <i className="uil uil-arrow-right home_btn-icon"></i>
         </a>
 
         <a
           href={CV}
           download="Bhavesh-Jalandhara-CV.pdf"
-          className="button button--outline button-flex"
+          className="button button-flex home_btn home_btn--outline"
         >
-          Download CV
+          <span>Download CV</span>
           <svg
-            className="button_icon"
+            className="home_btn-svg"
             xmlns="http://www.w3.org/2000/svg"
-            width="20"
-            height="20"
+            width="18"
+            height="18"
             viewBox="0 0 24 24"
             fill="none"
           >
